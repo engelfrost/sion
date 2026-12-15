@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Program
-period: 1 november–19 december 2026
+period: 1 november–26 december 2026
 ---
 
 ## Det här händer
@@ -42,6 +42,8 @@ period: 1 november–19 december 2026
       <li><time datetime="2026-12-16T18:00"><b>Onsdag</b><small>16 dec</small></time><span><strong>Bön</strong><em>18.00</em></span></li>
       <li><time datetime="2026-12-18T17:00"><b>Fredag</b><small>18 dec</small></time><span><strong><a href="{{ '/vad-vi-goer/#fredax' | relative_url }}">Fredax 8–12 år</a></strong><em>17.00–19.00</em><small>Södra skolans gympasal</small></span></li>
       <li><time datetime="2026-12-19T15:00"><b>Lördag</b><small>19 dec</small></time><span><strong>Julfest</strong><em>15.00</em></span></li>
+      <li><time datetime="2026-12-25T07:00"><b>Fredag</b><small>25 dec</small></time><span><strong>Julotta</strong><em>07.00</em><small>Equmeniakyrkan</small></span></li>
+      <li><time datetime="2026-12-26T11:00"><b>Lördag</b><small>26 dec</small></time><span><strong>Ekumenisk missionsgudstjänst</strong><em>11.00</em><small>Equmeniakyrkan</small></span></li>
     </ul>
   </section>
 </div>
