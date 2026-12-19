@@ -1,0 +1,15 @@
+:root { --paper:#fffdf7; --ink:#29271f; --page:#eee9dd; --accent:#315343; --cue:#555b51; --mark:#fff0ac; }
+:root[data-theme="dark"] { color-scheme:dark; --paper:#242723; --ink:#eeeade; --page:#191c19; --accent:#bbd9bf; --cue:#c0c6b9; --mark:#51441c; }
+body { background:var(--page); color:var(--ink); }
+main { background:var(--paper); }
+h1,h2 { color:var(--accent); }
+em { color:var(--cue); }
+.selected-dialogue { background:var(--mark); box-shadow:-4px 0 #b08521; border-radius:3px; }
+.reader-controls { max-width:860px; margin:1rem auto; padding:0 1.1rem; font:1rem/1.5 system-ui,sans-serif; }
+.reader-controls button,summary { cursor:pointer; padding:.5rem; }
+.reader-controls button { background:var(--paper); color:var(--ink); border:1px solid var(--cue); border-radius:5px; }
+.reader-controls fieldset { display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin:.5rem 0; }
+.reader-controls label { display:flex; align-items:center; gap:.4rem; padding:.35rem; }
+.reader-controls input { width:1.2rem; height:1.2rem; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media print { :root[data-theme] { color-scheme:light; } .reader-controls { display:none; } body,main { background:white!important; color:#111!important; } h1,h2,em { color:#222!important; } .selected-dialogue { background:transparent; box-shadow:none; } }
