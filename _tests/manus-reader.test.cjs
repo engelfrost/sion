@@ -10,7 +10,8 @@ const key = 'juldrama-2026-3bca35bcc979.reader.v1';
 test('approved manuscript and indexing restrictions are preserved', () => {
   const html = fs.readFileSync(path + 'index.html', 'utf8');
   const main = html.match(/<main>[\s\S]*?<\/main>/)[0];
-  assert.equal(createHash('sha256').update(main.replace(/\r\n/g, '\n')).digest('hex'), '1df914a3840f718197d1fa2a18ec92e129a01c49eb39580b363955949ef926fe');
+  assert.equal(createHash('sha256').update(main.replace(/\r\n/g, '\n')).digest('hex'), '745dbdb025ef25da853c5dddced86d9ce16cbf952810b3c4385b5ae71e9c2f4c');
+  assert.doesNotMatch(html, /<h2>Före spelet<\/h2>/);
   assert.match(html, /sitemap: false/);
   assert.match(html, /noindex, nofollow, noarchive/);
 });
