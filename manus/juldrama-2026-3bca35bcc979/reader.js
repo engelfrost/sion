@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-const roles=['Berättaren','Pelle','Lisa','Gabriel','Maria','Josef','Pappa','Herde 1','Herde 2','Ängeln','Änglarna'];
+const roles=['Berättaren','Pelle','Lisa','Gabriel','Maria','Josef','Pappa','Herde 1','Herde 2','Ängeln'];
 const key='juldrama-2026-3bca35bcc979.reader.v1';
 const state={roles:[],theme:typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'};
 try {const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object'){if(Array.isArray(saved.roles))state.roles=[...new Set(saved.roles.filter(r=>roles.includes(r)))];if(['light','dark'].includes(saved.theme))state.theme=saved.theme;}}catch(_){}

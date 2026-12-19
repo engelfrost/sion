@@ -10,7 +10,7 @@ const key = 'juldrama-2026-3bca35bcc979.reader.v1';
 test('approved manuscript and indexing restrictions are preserved', () => {
   const html = fs.readFileSync(path + 'index.html', 'utf8');
   const main = html.match(/<main>[\s\S]*?<\/main>/)[0];
-  assert.equal(createHash('sha256').update(main.replace(/\r\n/g, '\n')).digest('hex'), '745dbdb025ef25da853c5dddced86d9ce16cbf952810b3c4385b5ae71e9c2f4c');
+  assert.equal(createHash('sha256').update(main.replace(/\r\n/g, '\n')).digest('hex'), '8f592243c867aa506f68b3050e0917ea55ca1eff07f045a9a917ecd6c3156231');
   assert.doesNotMatch(html, /<h2>Före spelet<\/h2>/);
   assert.match(html, /sitemap: false/);
   assert.match(html, /noindex, nofollow, noarchive/);
@@ -38,14 +38,20 @@ function boot(saved, { blocked = false, dark = false } = {}) {
   return { reader: box.module.exports, saved: () => JSON.parse(value) };
 }
 
-test('all eleven speaker roles are available without near-name collisions', () => {
-  const { reader } = boot();
-  assert.equal(reader.roles.length, 11);
-  for (const role of ['Ängeln', 'Änglarna', 'Herde 1', 'Herde 2']) reader.toggleRole(role);
-  assert.equal(reader.state.roles.length, 4);
-  reader.toggleRole('Ängeln');
+test('current speakers match the role picker and retired angels are ignored', () => {
+  const { reader } = boot(JSON.stringify({ roles: ['Änglarna', 'Ängeln'], theme: 'dark' }));
+  assert.equal(reader.roles.length, 10);
+  assert.deepEqual(Array.from(reader.state.roles), ['Ängeln']);
+  reader.toggleRole('Änglarna');
+  assert.deepEqual(Array.from(reader.state.roles), ['Ängeln']);
+  for (const role of ['Herde 1', 'Herde 2']) reader.toggleRole(role);
   reader.toggleRole('Herde 1');
-  assert.deepEqual(Array.from(reader.state.roles), ['Änglarna', 'Herde 2']);
+  assert.deepEqual(Array.from(reader.state.roles), ['Ängeln', 'Herde 2']);
+  const html = fs.readFileSync(path + 'index.html', 'utf8');
+  const actualRoles = [...new Set([...html.matchAll(/<p><strong>([^<]+):<\/strong>/g)].map(m => m[1]))].sort();
+  assert.deepEqual(actualRoles, Array.from(reader.roles).sort());
+  assert.match(html, /<strong>Berättaren:<\/strong> Ära åt Gud i höjden och fred på jorden!/);
+  assert.doesNotMatch(html, /<strong>Änglarna:<\/strong>/);
 });
 
 test('multiple role selections persist and clearing saves an empty selection', () => {
